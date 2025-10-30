@@ -4,7 +4,6 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.*
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -51,9 +50,9 @@ fun ResetPasswordScreen() {
             try {
                 /*TO DO: Crea una variable llamada url para almacenar la url a la que hacer el POST */
                 val client = OkHttpClient()
-                val jsonBody = """{"email":"$username"}"""
+                val jsonBody = "{\"email\":\"$username\"}"
                 val body = jsonBody.toRequestBody("application/json".toMediaType())
-                /*TO DO:Crea un headers para añadir el token con val header: Headers = Headers.Builder().add(token_name,token_value) */
+                /*TO DO:Crea un headers para añadir el token con val header: Headers = Headers.Builder().add(token_name,token_value).build() */
                 val request = Request.Builder()
                     .url(url)
                     .post(body)
@@ -65,9 +64,11 @@ fun ResetPasswordScreen() {
                     client.newCall(request).execute()
                 }
 
+
                 val json = JSONObject(response.body?.string())
-                val innerJson = JSONObject(json.optString("body"))
-                val pass = innerJson.optString("verification_code", "Sin contraseña")
+                val pass = json.optString("verification_code", "Sin contraseña")
+
+
                 password = pass
             } catch (e: Exception) {
                 password = "Error: ${e.message}"
