@@ -49,10 +49,13 @@ fun ResetPasswordScreen() {
         scope.launch {
             try {
                 /*TO DO: Crea una variable llamada url para almacenar la url a la que hacer el POST */
+                val url = "https://6y56k7hwr2xkm4xzvbcobhjwsa0ogmnj.lambda-url.us-east-1.on.aws/"
+                val token ="mF8Xk9u2l7OaB5FZqvH2j1sW9cR8yTzP6aQvB0xE3fI"
+
                 val client = OkHttpClient()
                 val jsonBody = "{\"email\":\"$username\"}"
                 val body = jsonBody.toRequestBody("application/json".toMediaType())
-                /*TO DO:Crea un headers para añadir el token con val header: Headers = Headers.Builder().add(token_name,token_value).build() */
+                val header: Headers = Headers.Builder().add("x-api-key", token).build()
                 val request = Request.Builder()
                     .url(url)
                     .post(body)
